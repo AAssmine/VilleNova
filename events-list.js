@@ -1,62 +1,8 @@
 
-const evenementsFictifs = [
-  {
-    id: 1,
-    titre: "Festival des Lumières",
-    jour: "24",
-    mois: "JUIN",
-    categorie: "Musique",
-    lieu: "Parc des Berges, Nova",
-    // éco-conception
-    image: "assets/festival.webp",
-    imageAlt: "Concert en plein air avec foule devant une scène éclairée"
-  },
-  {
-    id: 2,
-    titre: "Exposition Art Moderne",
-    jour: "30",
-    mois: "JUIN",
-    categorie: "Exposition",
-    lieu: "Musée de Nova",
-    image: "assets/Exposition.webp",
-    imageAlt: "Salle d'exposition avec des tableaux colorés"
-  },
-  {
-    id: 3,
-    titre: "Atelier Peinture Enfants",
-    jour: "05",
-    mois: "JUILLET",
-    categorie: "Atelier",
-    lieu: "Médiathèque centrale",
-    image: "assets/ateliers.webp",
-    imageAlt: "Enfants peignant autour d'une table"
-  },
-  {
-    id: 4,
-    titre: "Marché Artisanal d'Été",
-    jour: "14",
-    mois: "JUILLET",
-    categorie: "Marché",
-    lieu: "Place de la République",
-    image: "assets/marche.webp",
-    imageAlt: "Stands colorés d'un marché artisanal en plein air"
-  },
-  {
-    id: 5,
-    titre: "Cinéma en Plein Air",
-    jour: "20",
-    mois: "JUILLET",
-    categorie: "Cinéma",
-    lieu: "Jardins du Château",
-    image: "assets/cine.webp",
-    imageAlt: "Projection cinéma en plein air avec spectateurs"
-  }
-];
 
 
-// =============================================
-// ÉTAPE 2 — Fonction pour afficher les événements
-// =============================================
+//Function Show events
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("events-grid");
@@ -65,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const emptyState = document.getElementById("empty-state");
   const retryBtn = document.getElementById("retry-btn");
 
-  // Bonne pratique : fonction pure qui crée une carte sans effets secondaires
+  // Function to create an event card element
   function createEventCard(event) {
     const li = document.createElement("li");
     li.className = "event-card";
@@ -135,9 +81,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return li;
   }
 
-  // Vide et remplit la grille
+  // hide all states first
   function renderEvents(events) {
-    // Masquer tous les états
+    // hide all states first
     loadingState.hidden = true;
     errorState.hidden = true;
     emptyState.hidden = true;
@@ -147,20 +93,20 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Vider la grille des anciennes cartes
+    // empty the grid before adding new cards
     grid.innerHTML = "";
 
-    // Créer et ajouter chaque carte
+    // Create and append cards for each event
     events.forEach(event => {
       const card = createEventCard(event);
       grid.appendChild(card);
     });
   }
 
-  // Affichage les données fictives
+  // Display the events from the fictitious data
   renderEvents(evenementsFictifs);
 
-  // Gestion du bouton réessayer (avec l'API)
+  // Retry button click handler api
   retryBtn?.addEventListener("click", () => {
     renderEvents(evenementsFictifs);
   });

@@ -1,47 +1,68 @@
-// =============================================
-// VILLENOVA — event-detail.js
-// Squelette pour le Jour 3 (fiche détail événement)
-// À compléter selon les consignes de l'étape 3
-// =============================================
+
+// Display the detail page of an event
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const loadingState = document.getElementById("loading-state");
   const errorState = document.getElementById("error-state");
   const content = document.getElementById("event-detail-content");
 
-  async function loadEventDetail() {
-    const params = new URLSearchParams(window.location.search);
-    const eventId = params.get("id");
+  // Show error state and hide all other states
+  function showError() {
+    loadingState.hidden = true;
+    errorState.hidden = false;
+    content.hidden = true;
+  }
 
+  // Render the event data into the DOM
+  function renderEvent(event) {
+    // Update page title for accessibility
+    document.title = `${event.titre} — VilleNova`;
+
+    // Update event image
+    const img = document.getElementById("event-image");
+    img.src = event.image;
+    img.alt = event.imageAlt;
+
+    // Update category and title
+    document.getElementById("event-category").textContent = event.categorie;
+    document.getElementById("event-title").textContent = event.titre;
+
+    // Update description
+    document.getElementById("event-description").innerHTML = `<p>${event.description}</p>`;
+
+    // Update practical information
+    document.getElementById("event-location").textContent = event.lieu;
+    document.getElementById("event-datetime").textContent = `${event.jour} ${event.mois}`;
+
+    // Show content and hide loading state
+    loadingState.hidden = true;
+    content.hidden = false;
+  }
+
+  // Load and display the event based on the URL id parameter
+  function loadEventDetail() {
+    // Read the id from the URL
+    const params = new URLSearchParams(window.location.search);
+    const eventId = parseInt(params.get("id"));
+
+    // If no id found in the URL
     if (!eventId) {
       showError();
       return;
     }
 
-    try {
-      // TODO Étape 3 : remplacer par l'appel réel à l'API OpenAgenda
-      // const response = await fetch(`URL_API_OPENAGENDA/${eventId}`);
-      // if (!response.ok) throw new Error("Événement introuvable");
-      // const event = await response.json();
-      // renderEvent(event);
+    // Find the matching event in the data
+    const event = evenementsFictifs.find(e => e.id === eventId);
 
-      loadingState.hidden = true;
-      content.hidden = false;
-    } catch (error) {
-      console.error("Erreur lors du chargement de l'événement :", error);
+    // If no matching event found
+    if (!event) {
       showError();
+      return;
     }
-  }
 
-  function showError() {
-    loadingState.hidden = true;
-    errorState.hidden = false;
-  }
-
-  function renderEvent(event) {
-    // TODO : remplir #event-title, #event-category, #event-description,
-    // #event-location, #event-datetime, #event-price, #event-image, etc.
-    // Mettre à jour document.title pour l'accessibilité.
+    // Display the found event
+    renderEvent(event);
   }
 
   loadEventDetail();

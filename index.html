@@ -86,23 +86,16 @@
         <!-- Exemple statique de carte pour visualiser le rendu -->
         <li class="event-card">
           <a href="event-detail.html?id=123" class="event-card__link">
-            <div class="event-card__media">
-              <picture>
-                <source
-                  srcset="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=480&q=70&fm=webp 480w,
-                          https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=800&q=70&fm=webp 800w"
-                  sizes="(max-width: 47.9375rem) 100vw, (max-width: 63.9375rem) 50vw, 33vw"
-                  type="image/webp">
-                <img
-                  src="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=800&q=70"
-                  srcset="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=480&q=70 480w,
-                          https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=800&q=70 800w"
-                  sizes="(max-width: 47.9375rem) 100vw, (max-width: 63.9375rem) 50vw, 33vw"
-                  alt="Concert en plein air avec foule devant une scène éclairée"
-                  width="800"
-                  height="600"
+            
+            <div class="event-detail__media">
+              <img
+                id="event-image"
+                  src=""
+                  alt=""
+                  width="1200"
+                  height="675"
                   loading="lazy">
-              </picture>
+            </div>
               <span class="event-card__date" aria-hidden="true">
                 <span class="day">24</span>JUIN
               </span>
@@ -138,7 +131,8 @@
       </nav>
     </div>
   </footer>
-
-  <script src="events-list.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="events-list.js" defer></script>
+    <script src="events-list.js" defer></script>
 </body>
 </html>
