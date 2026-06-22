@@ -1,0 +1,39 @@
+@use "../abstracts/variables" as *;
+
+// 4. Typography
+
+h1,
+h2,
+h3 {
+  font-family: $font-display;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 $space-3;
+  color: $color-violet;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw + 1rem, 2.75rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2.5vw + 1rem, 2rem);
+}
+
+h3 {
+  font-size: clamp(1.15rem, 1.5vw + 1rem, 1.4rem);
+}
+
+p {
+  margin: 0 0 $space-3;
+  max-width: 38ch;
+}
+
+.eyebrow {
+  font-family: $font-body;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-terracotta;
+}

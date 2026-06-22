@@ -1,0 +1,42 @@
+
+// 1. Variables
+
+
+// Couleurs (charte graphique VilleNova)
+$color-orange:    #F29F05; // accent secondaire, badges
+$color-terracotta:#BF5B05; // accent principal (CTA, dates, liens actifs)
+$color-rose:      #F3D6DB; // fond doux, sections claires
+$color-violet:    #49325E; // header, texte fort
+$color-marine:    #0A4273; // logo, liens, infos pratiques
+$color-grey-dark: #58595B; // bandeaux sombres (header/footer maquette)
+$color-white:     #FFFFFF;
+$color-grey-100:  #F7F6F4; // fond général
+$color-grey-300:  #E2E0DC;
+$color-grey-600:  #767676;
+
+// Typographies (identifiées sur la maquette)
+$font-display: "Abhaya Libre", Georgia, serif;
+$font-body:    "Open Sans", system-ui, -apple-system, sans-serif;
+
+// Espacements (échelle 4px)
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 1rem;
+$space-4: 1.5rem;
+$space-5: 2rem;
+$space-6: 3rem;
+$space-7: 4rem;
+
+// Rayons & ombres
+$radius-sm: 0.25rem;
+$radius-md: 0.5rem;
+$shadow-card: 0 2px 8px rgba($color-violet, 0.1);
+$shadow-card-hover: 0 8px 24px rgba($color-violet, 0.16);
+
+// Breakpoints
+$bp-tablet:  48rem;  // 768px
+$bp-desktop: 64rem;  // 1024px
+$bp-large:   80rem;  // 1280px
+
+// Container
+$container-max: 75rem; // 1200px

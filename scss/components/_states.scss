@@ -1,0 +1,32 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// 9. States : error, loading, empty
+
+.state-message {
+  @include container;
+  text-align: center;
+  padding-block: $space-6;
+  color: $color-grey-600;
+
+  &[role="alert"] {
+    color: $color-terracotta;
+    font-weight: 600;
+  }
+}
+
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  margin-inline: auto $space-3;
+  border: 3px solid $color-grey-300;
+  border-top-color: $color-terracotta;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

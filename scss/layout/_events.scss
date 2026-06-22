@@ -1,0 +1,124 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+@use "sass:color";
+
+// 8. Events 
+
+
+.events-section {
+  @include container;
+  padding-block: $space-5 $space-7;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @include from($bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include from($bp-desktop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.event-card {
+  background-color: $color-white;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.event-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: $radius-md;
+
+  &:hover {
+    text-decoration: none;
+
+    .event-card {
+      box-shadow: $shadow-card-hover;
+      transform: translateY(-4px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-marine;
+    outline-offset: 3px;
+  }
+}
+
+.event-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: $color-grey-300;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// Bandeau date façon "ticket" — élément signature
+.event-card__date {
+  position: absolute;
+  top: $space-3;
+  left: -$space-1;
+  background-color: $color-terracotta;
+  color: $color-white;
+  font-family: $font-display;
+  font-weight: 700;
+  padding: $space-1 $space-3 $space-1 $space-2;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  box-shadow: 2px 2px 0 rgba($color-violet, 0.2);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -$space-1;
+    border-style: solid;
+    border-width: $space-1 0 0 $space-1;
+    border-color: transparent transparent transparent color.adjust($color-terracotta, $lightness: -15%);
+  }
+
+  .day {
+    display: block;
+    font-size: 1.1rem;
+  }
+}
+
+.event-card__body {
+  padding: $space-4;
+}
+
+.event-card__category {
+  display: inline-block;
+  margin-bottom: $space-2;
+}
+
+.event-card__title {
+  font-size: 1.15rem;
+  margin-bottom: $space-2;
+  @include line-clamp(2);
+}
+
+.event-card__location {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: 0.9rem;
+  color: $color-grey-600;
+  margin: 0;
+}

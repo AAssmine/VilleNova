@@ -1,0 +1,80 @@
+
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// 3. Reset and base
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: $color-violet;
+  background-color: $color-grey-100;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: $color-marine;
+  text-decoration: none;
+  @include focus-ring;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button {
+  font-family: inherit;
+  @include focus-ring;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 999;
+  padding: $space-2 $space-3;
+  background: $color-violet;
+  color: $color-white;
+
+  &:focus {
+    left: $space-3;
+    top: $space-3;
+  }
+}
+
+
+// 12.  Accessibility
+
+.sr-only {
+  @include sr-only;
+}

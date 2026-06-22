@@ -1,0 +1,114 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// 10. Details events 
+
+
+.breadcrumb-bar {
+  @include container;
+  padding-block: $space-4;
+}
+
+.back-link {
+  @include flex-center($space-2);
+  display: inline-flex;
+  font-weight: 600;
+  color: $color-violet;
+
+  &:hover {
+    color: $color-terracotta;
+  }
+}
+
+.event-detail {
+  @include container;
+  padding-block: 0 $space-7;
+  display: grid;
+  gap: $space-5;
+
+  @include from($bp-desktop) {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.event-detail__media {
+  border-radius: $radius-md;
+  overflow: hidden;
+  margin-bottom: $space-4;
+  background-color: $color-grey-300;
+  aspect-ratio: 16 / 9;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.event-detail__header {
+  margin-bottom: $space-4;
+}
+
+.event-detail__description {
+  max-width: 65ch;
+
+  p {
+    max-width: none;
+  }
+}
+
+.event-detail__video {
+  width: 100%;
+  border-radius: $radius-md;
+  margin-block: $space-4;
+}
+
+// icone + underline
+.event-infos {
+  background-color: $color-rose;
+  border-radius: $radius-md;
+  padding: $space-4;
+  align-self: start;
+
+  h2 {
+    font-size: 1.2rem;
+  }
+}
+
+.info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.info-item {
+  display: flex;
+  gap: $space-3;
+  align-items: flex-start;
+  padding-bottom: $space-2;
+  border-bottom: 1px solid rgba($color-violet, 0.2);
+
+  dt {
+    flex-shrink: 0;
+    width: 1.5rem;
+    color: $color-terracotta;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .info-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-grey-600;
+    margin-bottom: $space-1;
+  }
+}

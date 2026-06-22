@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Événements à venir — VilleNova</title>
+  <meta name="description" content="Découvrez tous les événements culturels, sportifs et associatifs organisés par la ville de Nova.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <div class="header-brand">
+        <span class="logo-mark" aria-hidden="true">
+          <span class="logo-c">C</span><span class="logo-v">V</span><span class="logo-n">N</span>
+        </span>
+        <a href="index.html" class="logo-text">VilleNova</a>
+      </div>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#brochure">Brochure</a></li>
+          <li><a href="index.html" aria-current="page">Programmation</a></li>
+          <li><a href="#billeterie">Billeterie</a></li>
+          <li><a href="#infos">Infos pratiques</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-search">
+        <form role="search" action="#" method="get">
+          <label for="search-input">Rechercher un événement</label>
+          <input type="search" id="search-input" name="q" placeholder="Rechercher un événement…">
+          <button type="submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="sr-only">Lancer la recherche</span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="hero">
+      <div class="hero-banner">
+        <p class="eyebrow">Agenda municipal</p>
+        <h1>L'expérience VilleNova</h1>
+        <p>Concerts, expositions, ateliers et rencontres : explorez la programmation de votre ville et ne manquez plus aucun événement près de chez vous.</p>
+        <a href="#evenements" class="btn btn--primary">Voir la programmation</a>
+      </div>
+    </section>
+
+    <section class="events-section" id="evenements" aria-labelledby="events-heading">
+      <h2 id="events-heading">Programmation à venir</h2>
+
+      <!-- Message de chargement, affiché/masqué par JavaScript -->
+      <div class="state-message" id="loading-state" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Chargement des événements…</p>
+      </div>
+
+      <!-- Message d'erreur, masqué par défaut -->
+      <div class="state-message" id="error-state" role="alert" hidden>
+        <p>Impossible de charger les événements pour le moment. Merci de réessayer dans quelques instants.</p>
+        <button type="button" class="btn btn--secondary" id="retry-btn">Réessayer</button>
+      </div>
+
+      <!-- Message si aucun résultat -->
+      <div class="state-message" id="empty-state" hidden>
+        <p>Aucun événement n'est disponible actuellement.</p>
+      </div>
+
+      <!-- La grille de cartes est générée dynamiquement en JavaScript -->
+      <ul class="events-grid" id="events-grid" aria-live="polite">
+        <!-- Exemple statique de carte pour visualiser le rendu -->
+        <li class="event-card">
+          <a href="event-detail.html?id=123" class="event-card__link">
+            <div class="event-card__media">
+              <picture>
+                <source
+                  srcset="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=480&q=70&fm=webp 480w,
+                          https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=800&q=70&fm=webp 800w"
+                  sizes="(max-width: 47.9375rem) 100vw, (max-width: 63.9375rem) 50vw, 33vw"
+                  type="image/webp">
+                <img
+                  src="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=800&q=70"
+                  srcset="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=480&q=70 480w,
+                          https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=800&q=70 800w"
+                  sizes="(max-width: 47.9375rem) 100vw, (max-width: 63.9375rem) 50vw, 33vw"
+                  alt="Concert en plein air avec foule devant une scène éclairée"
+                  width="800"
+                  height="600"
+                  loading="lazy">
+              </picture>
+              <span class="event-card__date" aria-hidden="true">
+                <span class="day">24</span>JUIN
+              </span>
+            </div>
+            <div class="event-card__body">
+              <span class="eyebrow event-card__category">Musique</span>
+              <h3 class="event-card__title">Festival des Lumières — Soirée d'ouverture</h3>
+              <p class="event-card__location">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M12 21s-7-6.5-7-11.5A7 7 0 0 1 19 9.5C19 14.5 12 21 12 21z" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Parc des Berges, Nova
+              </p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><small>&copy; 2026 Ville de Nova. Tous droits réservés.</small></p>
+      <nav class="footer-nav" aria-label="Liens de pied de page">
+        <ul>
+          <li><a href="#">Nous contacter</a></li>
+          <li><a href="#">Comment venir</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Accessibilité</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="events-list.js" defer></script>
+</body>
+</html>

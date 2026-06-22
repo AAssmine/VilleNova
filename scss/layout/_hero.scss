@@ -1,0 +1,32 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// 7. HERO (template)
+
+
+.hero {
+  @include container;
+  padding-block: $space-5;
+}
+
+.hero-banner {
+  background-color: $color-rose;
+  border-radius: $radius-md;
+  padding: $space-6 $space-4;
+  text-align: center;
+
+  @include from($bp-tablet) {
+    padding: $space-7 $space-6;
+    text-align: left;
+  }
+
+  p {
+    color: $color-grey-600;
+    max-width: 60ch;
+    margin-inline: auto;
+
+    @include from($bp-tablet) {
+      margin-inline: 0;
+    }
+  }
+}
