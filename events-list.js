@@ -1,8 +1,11 @@
+// =============================================
+// VILLENOVA — events-list.js
+// Fetch events from the OpenAgenda API (async)
+// =============================================
 
-
-
-//Function Show events
-
+const API_KEY = "oa_pk_qGkYidllEpDBSRihCgEhxrhGZuNEyMCTcDxiHrPijeSWDXvksPnPRunnJJUBDCnq";
+const AGENDA_UID = "90707514";
+const API_URL = `https://api.openagenda.com/v2/agendas/90707514/events?key=oa_pk_qGkYidllEpDBSRihCgEhxrhGZuNEyMCTcDxiHrPijeSWDXvksPnPRunnJJUBDCnq&size=6&detailed=1`;
 
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("events-grid");
@@ -11,7 +14,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const emptyState = document.getElementById("empty-state");
   const retryBtn = document.getElementById("retry-btn");
 
-  // Function to create an event card element
+  // Transform an OpenAgenda event into our own simple format
+  function normalizeEvent(apiEvent) {
+    let image = "assets/placeholder.webp";
+    let imageAlt = "Image de l'événement";
+    if (apiEvent.image && apiEvent.image.base && apiEvent.image.filename) {
+      image = apiEvent.image.base + apiEvent.image.filename;
+      imageAlt = apiEvent.title?.fr || "Image de l'événement";
+    }
+
+    return {
+      id: apiEvent.uid,
+      titre: apiEvent.title?.fr || "Sans titre",
+      dateText: apiEvent.dateRange?.fr || "Date à venir",
+      lieu: apiEvent.location?.city || "Lieu non précisé",
+      image: image,
+      imageAlt: imageAlt
+    };
+  }
+
+  // Create one event card (DOM element)
   function createEventCard(event) {
     const li = document.createElement("li");
     li.className = "event-card";
@@ -20,15 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
     a.href = `event-detail.html?id=${event.id}`;
     a.className = "event-card__link";
 
-    // Media
     const mediaDiv = document.createElement("div");
     mediaDiv.className = "event-card__media";
-
-    const picture = document.createElement("picture");
-    const source = document.createElement("source");
-    source.srcset = `${event.image}?fm=webp`;
-    source.type = "image/webp";
-    picture.appendChild(source);
 
     const img = document.createElement("img");
     img.src = event.image;
@@ -36,28 +51,18 @@ document.addEventListener("DOMContentLoaded", () => {
     img.width = 800;
     img.height = 600;
     img.loading = "lazy";
-    picture.appendChild(img);
+    mediaDiv.appendChild(img);
 
-    mediaDiv.appendChild(picture);
-
-    // Date badge
     const dateSpan = document.createElement("span");
     dateSpan.className = "event-card__date";
     dateSpan.setAttribute("aria-hidden", "true");
-    dateSpan.innerHTML = `<span class="day">${event.jour}</span>${event.mois}`;
-
+    dateSpan.textContent = event.dateText;
     mediaDiv.appendChild(dateSpan);
 
     a.appendChild(mediaDiv);
 
-    // Body
     const bodyDiv = document.createElement("div");
     bodyDiv.className = "event-card__body";
-
-    const category = document.createElement("span");
-    category.className = "eyebrow event-card__category";
-    category.textContent = event.categorie;
-    bodyDiv.appendChild(category);
 
     const title = document.createElement("h3");
     title.className = "event-card__title";
@@ -81,9 +86,8 @@ document.addEventListener("DOMContentLoaded", () => {
     return li;
   }
 
-  // hide all states first
+  // Display events in the grid
   function renderEvents(events) {
-    // hide all states first
     loadingState.hidden = true;
     errorState.hidden = true;
     emptyState.hidden = true;
@@ -93,21 +97,34 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // empty the grid before adding new cards
     grid.innerHTML = "";
-
-    // Create and append cards for each event
     events.forEach(event => {
-      const card = createEventCard(event);
-      grid.appendChild(card);
+      grid.appendChild(createEventCard(event));
     });
   }
 
-  // Display the events from the fictitious data
-  renderEvents(evenementsFictifs);
+  // Fetch events from the API (asynchronous communication)
+  async function loadEvents() {
+    loadingState.hidden = false;
+    errorState.hidden = true;
+    emptyState.hidden = true;
 
-  // Retry button click handler api
-  retryBtn?.addEventListener("click", () => {
-    renderEvents(evenementsFictifs);
-  });
+    try {
+      const response = await fetch(API_URL);
+      if (!response.ok) {
+        throw new Error(`Erreur HTTP : ${response.status}`);
+      }
+      const data = await response.json();
+      const events = data.events.map(normalizeEvent);
+      renderEvents(events);
+    } catch (error) {
+      console.error("Erreur lors du chargement des événements :", error);
+      loadingState.hidden = true;
+      errorState.hidden = false;
+    }
+  }
+
+  retryBtn?.addEventListener("click", loadEvents);
+
+  loadEvents();
 });

@@ -78,23 +78,12 @@
       <div class="event-detail__main">
 
         <div class="event-detail__media">
-          <picture>
-            <source
-              srcset="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=600&q=70&fm=webp 600w,
-                      https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=1200&q=70&fm=webp 1200w"
-              sizes="(max-width: 63.9375rem) 100vw, 66vw"
-              type="image/webp">
             <img
               id="event-image"
-              src="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=1200&q=70"
-              srcset="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=600&q=70 600w,
-                      https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=1200&q=70 1200w"
-              sizes="(max-width: 63.9375rem) 100vw, 66vw"
               alt=""
               width="1200"
               height="675"
               loading="lazy">
-          </picture>
         </div>
 
         <header class="event-detail__header">
@@ -102,22 +91,8 @@
           <h1 id="event-title">Festival des Lumières — Soirée d'ouverture</h1>
         </header>
 
-        <!-- Vidéo de présentation : pas d'autoplay, métadonnées seules, poster fourni -->
-        <video
-          class="event-detail__video"
-          id="event-video"
-          poster="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=800&q=60"
-          controls
-          preload="metadata"
-          hidden>
-          <source src="videos/festival-teaser.mp4" type="video/mp4">
-          <source src="videos/festival-teaser.webm" type="video/webm">
-          <track kind="captions" src="videos/festival-teaser-fr.vtt" srclang="fr" label="Français" default>
-          <p>
-            Votre navigateur ne prend pas en charge la lecture vidéo.
-            <a href="videos/festival-teaser.mp4">Télécharger la vidéo</a>.
-          </p>
-        </video>
+        <!-- Conteneur vidéo, rempli dynamiquement par JS -->
+      <div id="event-video-container"></div>
 
         <div class="event-detail__description" id="event-description">
           <p>Le Festival des Lumières ouvre sa nouvelle édition avec une soirée exceptionnelle mêlant concerts, projections lumineuses et installations artistiques au cœur du Parc des Berges.</p>
@@ -187,7 +162,6 @@
       </nav>
     </div>
   </footer>
-  <script src="data.js" defer></script>
   <script src="event-detail.js" defer></script>
 </body>
 </html>

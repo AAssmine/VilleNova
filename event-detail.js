@@ -1,68 +1,92 @@
 
-// Display the detail page of an event
+// Fetch a single event from the OpenAgenda API
 
+
+const API_KEY = "oa_pk_qGkYidllEpDBSRihCgEhxrhGZuNEyMCTcDxiHrPijeSWDXvksPnPRunnJJUBDCnq";
+const AGENDA_UID = "90707514";
 
 document.addEventListener("DOMContentLoaded", () => {
   const loadingState = document.getElementById("loading-state");
   const errorState = document.getElementById("error-state");
   const content = document.getElementById("event-detail-content");
 
-  // Show error state and hide all other states
   function showError() {
-    loadingState.hidden = true;
-    errorState.hidden = false;
-    content.hidden = true;
+    if (loadingState) loadingState.hidden = true;
+    if (errorState) errorState.hidden = false;
+    if (content) content.hidden = true;
   }
 
-  // Render the event data into the DOM
-  function renderEvent(event) {
-    // Update page title for accessibility
-    document.title = `${event.titre} — VilleNova`;
+  function renderEvent(apiEvent) {
+    const titre = apiEvent.title?.fr || "Sans titre";
+    document.title = `${titre} — VilleNova`;
+    document.getElementById("event-title").textContent = titre;
+    document.getElementById("event-category").textContent = "Événement";
 
-    // Update event image
     const img = document.getElementById("event-image");
-    img.src = event.image;
-    img.alt = event.imageAlt;
+    if (apiEvent.image && apiEvent.image.base && apiEvent.image.filename) {
+      img.src = apiEvent.image.base + apiEvent.image.filename;
+      img.alt = titre;
+    } else {
+      img.src = "assets/placeholder.webp";
+      img.alt = "Image non disponible";
+    }
 
-    // Update category and title
-    document.getElementById("event-category").textContent = event.categorie;
-    document.getElementById("event-title").textContent = event.titre;
+    const description =
+      apiEvent.longDescription?.fr ||
+      apiEvent.description?.fr ||
+      "Aucune description disponible.";
+    document.getElementById("event-description").innerHTML = `<p>${description}</p>`;
 
-    // Update description
-    document.getElementById("event-description").innerHTML = `<p>${event.description}</p>`;
+    const videoContainer = document.getElementById("event-video-container");
+    if (videoContainer) videoContainer.innerHTML = "";
 
-    // Update practical information
-    document.getElementById("event-location").textContent = event.lieu;
-    document.getElementById("event-datetime").textContent = `${event.jour} ${event.mois}`;
+    const lieu = apiEvent.location?.name || apiEvent.location?.city || "Lieu non précisé";
+    document.getElementById("event-location").textContent = lieu;
 
-    // Show content and hide loading state
-    loadingState.hidden = true;
-    content.hidden = false;
+    document.getElementById("event-datetime").textContent =
+      apiEvent.dateRange?.fr || "Date à venir";
+
+    const priceElement = document.getElementById("event-price");
+    if (apiEvent["nm-gratuit"] === true) {
+      priceElement.textContent = "Gratuit";
+    } else if (apiEvent.conditions?.fr) {
+      priceElement.textContent = apiEvent.conditions.fr;
+    } else {
+      priceElement.textContent = "Tarif non précisé";
+    }
+
+    if (loadingState) loadingState.hidden = true;
+    if (content) content.hidden = false;
   }
-
-  // Load and display the event based on the URL id parameter
-  function loadEventDetail() {
-    // Read the id from the URL
+  
+  async function loadEventDetail() {
     const params = new URLSearchParams(window.location.search);
-    const eventId = parseInt(params.get("id"));
+    const eventId = params.get("id");
 
-    // If no id found in the URL
     if (!eventId) {
       showError();
       return;
     }
 
-    // Find the matching event in the data
-    const event = evenementsFictifs.find(e => e.id === eventId);
+    const url = `https://api.openagenda.com/v2/agendas/90707514/events?key=oa_pk_qGkYidllEpDBSRihCgEhxrhGZuNEyMCTcDxiHrPijeSWDXvksPnPRunnJJUBDCnq&size=6&detailed=1`
+;
 
-    // If no matching event found
-    if (!event) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Erreur HTTP : ${response.status}`);
+      }
+      const data = await response.json();
+
+      if (!data.events || data.events.length === 0) {
+        throw new Error("Événement introuvable");
+      }
+
+      renderEvent(data.events[0]);
+    } catch (error) {
+      console.error("Erreur lors du chargement de l'événement :", error);
       showError();
-      return;
     }
-
-    // Display the found event
-    renderEvent(event);
   }
 
   loadEventDetail();

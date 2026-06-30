@@ -1,5 +1,5 @@
 
-// Unique source of data (DRY)
+
 
 
 const evenementsFictifs = [
@@ -12,7 +12,8 @@ const evenementsFictifs = [
     lieu: "Parc des Berges, Nova",
     image: "assets/festival.webp",
     imageAlt: "Concert en plein air avec foule devant une scène éclairée",
-    description: "Une soirée exceptionnelle mêlant concerts, projections lumineuses et installations artistiques au cœur du Parc des Berges."
+    description: "Une soirée exceptionnelle mêlant concerts, projections lumineuses et installations artistiques au cœur du Parc des Berges.",
+    video: "videos/festival-teaser.mp4"
   },
   {
     id: 2,
@@ -23,7 +24,7 @@ const evenementsFictifs = [
     lieu: "Musée de Nova",
     image: "assets/Exposition.webp",
     imageAlt: "Salle d'exposition avec des tableaux colorés",
-    description: "Découvrez les œuvres de 12 artistes contemporains locaux à travers une exposition immersive et colorée."
+    description: "Découvrez les œuvres de 12 artistes contemporains locaux à travers une exposition immersive et colorée.",
   },
   {
     id: 3,
@@ -45,7 +46,10 @@ const evenementsFictifs = [
     lieu: "Place de la République",
     image: "assets/marche.webp",
     imageAlt: "Stands colorés d'un marché artisanal en plein air",
-    description: "Plus de 40 artisans locaux vous proposent leurs créations : bijoux, céramiques, textiles et produits du terroir."
+    description: "Plus de 40 artisans locaux vous proposent leurs créations : bijoux, céramiques, textiles et produits du terroir.",
+
+    video: "https://www.youtube.com/embed/V4HlELxi0jQ?si=hdLwvUsKrjC3vXim"
+
   },
   {
     id: 5,
