@@ -94,6 +94,8 @@
     background-color: $color-terracotta;
     border: none;
     border-radius: 0 $radius-sm $radius-sm 0;
+    min-width: 44px;
+    min-height: 44px;
     color: $color-white;
     cursor: pointer;
 
@@ -125,6 +127,7 @@
     color: $color-white;
     font-weight: 600;
     font-size: 0.9rem;
+    min-height: 44px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
 
